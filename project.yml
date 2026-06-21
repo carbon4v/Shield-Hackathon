@@ -1,0 +1,89 @@
+name: opulOSShield
+options:
+  bundleIdPrefix: com.finxlabs
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  opulOSShield:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: opulOSShield
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.finxlabs.opulOSShield
+        PRODUCT_NAME: opulOSShield
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Shield
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: opulOSShield/Info.plist
+      properties:
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.finxlabs.opulOSShield
+            CFBundleURLSchemes:
+              - opulosshield
+        NSLocalNetworkUsageDescription: Shield uses the local network to create a direct device link for crypto challenges.
+        NSBonjourServices:
+          - _opulos-shield._tcp
+    dependencies:
+      - target: opulOSShieldShare
+        embed: true
+      - target: opulOSShieldWidget
+        embed: true
+
+  opulOSShieldWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: opulOSShieldWidget
+      - path: opulOSShield/Services/CallVerificationActivityAttributes.swift
+      - path: opulOSShield/Theme/ShieldTheme.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.finxlabs.opulOSShield.Widget
+        PRODUCT_NAME: opulOSShieldWidget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: opulOS Shield
+        SWIFT_VERSION: "5.0"
+    info:
+      path: opulOSShieldWidget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  opulOSShieldShare:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: opulOSShieldShare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.finxlabs.opulOSShield.Share
+        PRODUCT_NAME: opulOSShieldShare
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: opulOS Shield
+        SWIFT_VERSION: "5.0"
+    info:
+      path: opulOSShieldShare/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
